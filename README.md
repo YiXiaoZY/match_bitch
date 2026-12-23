@@ -1,96 +1,97 @@
-# 晋级之路赛事管理系统
+# Road to Promotion: Match Management System
 
-基于 Vue 3 和 Spring Boot 的赛事管理平台，支持多赛道比赛管理、积分统计和淘汰赛功能。
+English | [简体中文](README.zh-CN.md)
 
-## 功能特性
+A tournament management platform built with Vue 3 and Spring Boot. It supports multi-track match management, standings and knockout stages.
 
-### 赛道一：机器人对抗赛
-- 两轮 BO2 小组赛（每轮 10 场比赛 + 1 轮空）
-- 积分排名前 8 名晋级
-- 八强、四强、决赛 BO3 淘汰赛
-- 支持拖拽队伍到对战框
-- 自动计算积分和排名
+## Features
 
-### 赛道二：障碍运输赛
-- 积分统计表
-- 管理员可编辑积分
-- 支持清零积分功能
+### Track 1: Robot Combat
+- Two rounds of BO2 group matches (10 matches + 1 bye per round)
+- The top 8 teams by points advance
+- BO3 knockout stage: quarterfinals, semifinals and final
+- Drag teams into match slots
+- Automatic points and ranking calculation
 
-### 赛道三：视觉识别赛
-- 积分统计表
-- 管理员可编辑积分
-- 支持清零积分功能
+### Track 2: Obstacle Transport
+- Standings table
+- Administrators can edit points
+- Points can be reset to zero
 
-## 技术栈
+### Track 3: Visual Recognition
+- Standings table
+- Administrators can edit points
+- Points can be reset to zero
 
-### 前端
+## Tech stack
+
+### Frontend
 - Vue 3
 - Vite
-- Pinia (状态管理)
+- Pinia (state management)
 - Vue Router
 - Axios
 
-### 后端
+### Backend
 - Spring Boot 3.2.5
 - Spring Data JPA
 - Spring Security (Basic Auth)
 - MySQL
 - Lombok
 
-## 快速开始
+## Quick start
 
-### 后端
+### Backend
 
-1. 配置数据库（修改 `backend/src/main/resources/application.yml`）
-2. 运行：
+1. Configure the database (edit `backend/src/main/resources/application.yml`)
+2. Run:
 ```bash
 cd backend
 mvn spring-boot:run
 ```
 
-### 前端
+### Frontend
 
-1. 安装依赖：
+1. Install dependencies:
 ```bash
 cd frontend
 npm install
 ```
 
-2. 启动开发服务器：
+2. Start the development server:
 ```bash
 npm run dev
 ```
 
-## 配置说明
+## Configuration
 
-### 数据库配置
-在 `backend/src/main/resources/application.yml` 中配置：
-- 数据库连接信息
-- 管理员账号密码（默认：admin/123456）
+### Database
+Set the following in `backend/src/main/resources/application.yml`:
+- Database connection
+- Administrator username and password (default: admin/123456)
 
-### 背景图片
-将背景图片放在 `frontend/public/background.jpg`，或修改 `frontend/src/style.css` 中的路径。
+### Background image
+Put the background image at `frontend/public/background.jpg`, or change the path in `frontend/src/style.css`.
 
-## 权限说明
+## Permissions
 
-- **管理员**：可以执行所有操作（拖拽、编辑、保存等）
-- **普通用户**：只能查看，无法进行任何修改操作
+- **Administrator**: can perform all operations (drag, edit, save, etc.)
+- **Regular user**: read-only, cannot change anything
 
-默认管理员账号：`admin` / `123456`
+Default administrator account: `admin` / `123456`
 
-## 部署
+## Deployment
 
-### 前端构建
+### Build the frontend
 ```bash
 cd frontend
 npm run build
 ```
-构建产物在 `frontend/dist/` 目录
+The output is in `frontend/dist/`.
 
-### 后端打包
+### Package the backend
 ```bash
 cd backend
 mvn clean package
 ```
-JAR 文件在 `backend/target/` 目录
-
+The JAR file is in `backend/target/`.
